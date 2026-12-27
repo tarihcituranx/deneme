@@ -1,69 +1,42 @@
-name: geosite.dat Üret
-
+name: Türkiye geosite derle ve doğrula
 on:
   push:
-    paths:
-      - 'tr-domains.txt'
+    branches: [main]
+    paths: ['tr-domains.txt', 'scripts/**', '.github/workflows/Build.yaml']
   workflow_dispatch:
-
+  schedule:
+    - cron: '12 20 * * 5'
 permissions:
-  contents: write
-
+  contents: read
+concurrency:
+  group: geosite-main
+  cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
-      - name: Repo'yu Çek
-        uses: actions/checkout@v7
-
-      - name: Go Kurulumu
-        uses: actions/setup-go@v7
+      - uses: actions/checkout@v7
         with:
-          go-version: 'stable'
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
           cache: false
-
-      - name: domain-list-community Klonla
-        run: git clone --depth=1 https://github.com/v2fly/domain-list-community.git
-
-      - name: TR Domainlerini Enjekte Et ve Derle
+      - run: bash scripts/build.sh
+      - name: Doğrulanan dosyaları yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          cp tr-domains.txt domain-list-community/data/tr
-          cd domain-list-community
-          go run ./ --datapath=./data --outputdir=../ --outputname=geosite.dat
-
-      - name: README Üret
-        run: |
-          DOMAIN_COUNT=$(grep -v '^#' tr-domains.txt | grep -v '^$' | grep -v '^regexp:' | wc -l)
-          REGEXP_COUNT=$(grep '^regexp:' tr-domains.txt | wc -l)
-          TOTAL=$((DOMAIN_COUNT + REGEXP_COUNT))
-          DATE=$(date '+%d %B %Y %H:%M UTC')
-          cat > README.md << EOF
-          # 🇹🇷 Türkiye Geosite Listesi
-
-          Türk sitelerin VPN'i bypass etmesi için özel geosite veritabanı.
-
-          ## 📊 İstatistikler
-          | | |
-          |---|---|
-          | 📅 Son Güncelleme | $DATE |
-          | 🌐 Domain Sayısı | $DOMAIN_COUNT |
-          | 🔤 Regex Kuralı | $REGEXP_COUNT |
-          | 📦 Toplam Kural | $TOTAL |
-
-          ## 🚀 Kullanım
-          \`\`\`bash
-          curl -o geosite.dat https://raw.githubusercontent.com/tarihcituranx/deneme/main/geosite.dat
-          \`\`\`
-
-          ## ⚙️ Nasıl Çalışır?
-          \`tr-domains.txt\` dosyasına domain ekle, workflow otomatik \`geosite.dat\` ve README günceller.
-          EOF
-
-      - name: Commit Et
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add geosite.dat README.md
-          git diff --staged --quiet || git commit -m "chore: geosite.dat ve README yenilendi"
-          git pull --rebase --autostash origin main
-          git push
+          set -euo pipefail
+          sha256sum -c geosite.dat.sha256
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- geosite.dat geosite.dat.sha256
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: doğrulanmış geosite verisini yenile'
+          gh auth setup-git
+          git push origin HEAD:main
