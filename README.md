@@ -17,3 +17,7 @@ curl -fsSLO "$url/geosite.dat"
 curl -fsSLO "$url/geosite.dat.sha256"
 sha256sum -c geosite.dat.sha256
 ```
+
+## Xray örneği
+
+`config.json` Xray 26.12.22 ile yapılandırma testinden geçirilmiş bir örnektir. Mevcut panel ayarlarının üstüne kopyalamayın. Kendi DNS sunucularınızı ve yönlendirme kurallarınızı inceleyin. Türkiye dosyasını Xray’in veri dizinine `geosite_TR.dat` adıyla koyun. Varsayılan `geosite.dat` ve `geoip.dat` dosyalarını koruyun. Xray’i başlatmadan önce `xray run -test -c config.json` ile sınayın.

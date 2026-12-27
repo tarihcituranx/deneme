@@ -14,14 +14,25 @@
     {
       "tag": "direct",
       "protocol": "freedom",
-      "settings": {
-        "domainStrategy": "AsIs"
+      "settings": {},
+      "streamSettings": {
+        "sockopt": {
+          "domainStrategy": "AsIs"
+        }
       }
     },
     {
       "tag": "blocked",
-      "protocol": "blackhole",
-      "settings": {}
+      "protocol": "freedom",
+      "settings": {
+        "firewall": [
+          {
+            "action": "block",
+            "delay": "0",
+            "logLevel": "none"
+          }
+        ]
+      }
     }
   ],
   "routing": {
@@ -36,7 +47,7 @@
       {
         "type": "field",
         "domain": [
-          "geosite:tr"
+          "ext:geosite_TR.dat:tr"
         ],
         "outboundTag": "direct"
       },
