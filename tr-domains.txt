@@ -121,6 +121,29 @@ puhutv.com
 mubi.com
 blutv.com
 
+# ---- Netflix (TR kullanıcılarında VPN dışı, kendi hattından) ----
+netflix.com
+netflix.net
+netflix.ca
+nflxvideo.net
+nflxso.net
+nflxext.com
+nflximg.com
+nflximg.net
+nflxsearch.net
+netflixdnstest0.com
+netflixdnstest1.com
+netflixdnstest2.com
+netflixdnstest3.com
+netflixdnstest4.com
+netflixdnstest5.com
+netflixdnstest6.com
+netflixdnstest7.com
+netflixdnstest8.com
+netflixdnstest9.com
+netflixdnstest10.com
+full:netflix.com.edgesuite.net
+
 # ---- Fintech / Ödeme ----
 papara.com
 iyzico.com
