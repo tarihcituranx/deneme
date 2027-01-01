@@ -26,9 +26,18 @@ ciceksepeti.com
 getir.com
 yemeksepeti.com
 n11.com
-gittigidiyor.com
 akakce.com
 cimri.com
+dsmcdn.com
+shbdn.com
+pttavm.com
+pazarama.com
+teknosa.com
+vatanbilgisayar.com
+itopya.com
+idefix.com
+gratis.com
+defacto.com
 
 # ---- Moda / Giyim ----
 trendyolmilla.com
@@ -51,6 +60,11 @@ iyzico.com
 craftgate.io
 paytr.com
 ticimax.com
+btcturk.com
+paribu.com
+getmidas.com
+hepsipay.com
+param.com
 
 # ---- Telekom ----
 turk.net
@@ -70,6 +84,7 @@ gain.tv
 exxen.com
 puhutv.com
 tod.tv
+ssportplus.com
 
 # ---- Havayolları / Ulaşım ----
 thy.com
@@ -77,9 +92,10 @@ turkishairlines.com
 anadolujet.com
 pegasusairlines.com
 sunexpress.com
-
-# ---- Teknoloji ----
-lenovotr.com
+flypgs.com
+ajet.com
+bitaksi.com
+marti.tech
 
 # ---- Sağlık ----
 doktorsitesi.com
@@ -98,6 +114,7 @@ tatilsepeti.com
 jollytur.com
 etstur.com
 turizmguncel.com
+biletinial.com
 
 # ---- Antigravity Eklemeleri ----
 akbank.com
@@ -107,19 +124,13 @@ shiftdelete.net
 webtekno.com
 eksisozluk.com
 kizlarsoruyor.com
-arabam.com
 nadirkitap.com
 kitapyurdu.com
 bilet.com
+
 # ---- Streaming / Eğlence ----
-exxen.com
-gain.tv
-tabii.com
-muud.com
 fizy.com
-puhutv.com
 mubi.com
-blutv.com
 
 # ---- Netflix (TR kullanıcılarında VPN dışı, kendi hattından) ----
 netflix.com
@@ -145,68 +156,24 @@ netflixdnstest10.com
 full:netflix.com.edgesuite.net
 
 # ---- Fintech / Ödeme ----
-papara.com
-iyzico.com
-param.com.tr
 tosla.com
-ininal.com
-paycell.com
 
 # ---- Kargo ----
 yurticikargo.com
-mngkargo.com.tr
-sendeo.com.tr
 arascargo.com
-horoz.com.tr
-bozkurt.com.tr
+hepsijet.com
+kolaygelsin.com
 
 # ---- Emlak / İlan ----
 zingat.com
-remax.com.tr
-coldwellbanker.com.tr
-century21.com.tr
-
-# ---- Sağlık ----
-medicana.com.tr
-memorial.com.tr
-acibadem.com.tr
-medipol.com.tr
-bayindir.com.tr
+hepsiemlak.com
 
 # ---- Oyun ----
 playrevival.co
-zula.com.tr
 joygame.com
-playzone.com.tr
-pttoyun.com
-
-# ---- Yemek / Market ----
-yemeksepeti.com
-getir.com
-trendyol.com
-migros.com.tr
-a101.com.tr
-bim.com.tr
-carrefoursa.com.tr
 
 # ---- Haber / Medya ----
-bianet.org
-gazeteduvar.com.tr
 birgun.net
-cumhuriyet.com.tr
 
 # ---- Eğitim ----
-eba.gov.tr
-morpa.com.tr
 vitaminegitim.com
-kobimedia.com.tr
-
-# ---- Alışveriş ----
-hepsiburada.com
-n11.com
-sahibinden.com
-lcwaikiki.com
-koton.com
-mavi.com
-boyner.com.tr
-flo.com.tr
